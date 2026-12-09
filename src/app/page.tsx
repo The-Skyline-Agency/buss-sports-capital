@@ -17,7 +17,7 @@ export default function Home() {
     <PageShell>
       {/* ── Hero ─────────────────────────────────────────── */}
       <section data-header="dark" className="grain relative flex min-h-[100svh] flex-col overflow-hidden bg-ink text-white">
-        <div className="absolute inset-0 bg-[radial-gradient(90%_60%_at_50%_40%,#141b26_0%,#0a0c10_70%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(90%_60%_at_50%_40%,#2a2b2f_0%,#1f2023_70%)]" />
         <StadiumScene className="absolute inset-0" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-ink/50 via-transparent via-40% to-ink/35" />
         {/* phones: solid floor under the copy so the stadium never sits behind the text */}

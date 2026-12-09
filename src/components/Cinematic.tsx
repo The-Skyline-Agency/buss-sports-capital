@@ -76,7 +76,7 @@ function LightBank({ className = "" }: { className?: string }) {
 
 function Floodlights() {
   return (
-    <div className="absolute inset-0 bg-[linear-gradient(180deg,#07090c_0%,#121821_45%,#1a2230_62%,#0b0f14_100%)]">
+    <div className="absolute inset-0 bg-[linear-gradient(180deg,#1a1b1e_0%,#25262a_45%,#2e2f34_62%,#1c1d20_100%)]">
       {/* light haze around the towers */}
       <div className="absolute inset-0 bg-[radial-gradient(28%_38%_at_16%_20%,rgba(255,255,255,0.5),transparent_70%),radial-gradient(28%_38%_at_84%_20%,rgba(255,255,255,0.45),transparent_70%),radial-gradient(70%_40%_at_50%_70%,rgba(214,224,236,0.22),transparent_75%)]" />
       {/* beams onto the pitch */}
@@ -90,7 +90,7 @@ function Floodlights() {
       {/* crowd tiers */}
       <div className="absolute inset-x-0 top-[40%] h-[26%] opacity-80 [background-image:radial-gradient(circle,rgba(255,255,255,0.7)_0.8px,transparent_1.3px)] [background-size:6px_5px] [mask-image:linear-gradient(to_bottom,transparent,black_35%,black_75%,transparent)]" />
       {/* pitch */}
-      <div className="absolute inset-x-[-25%] bottom-[-2%] h-[36%] origin-bottom [transform:perspective(520px)_rotateX(60deg)] bg-[repeating-linear-gradient(90deg,#26303c_0_70px,#1f2833_70px_140px)]">
+      <div className="absolute inset-x-[-25%] bottom-[-2%] h-[36%] origin-bottom [transform:perspective(520px)_rotateX(60deg)] bg-[repeating-linear-gradient(90deg,#3a3b40_0_70px,#323338_70px_140px)]">
         <div className="absolute inset-[10%_12%_0] border border-b-0 border-white/40" />
         <div className="absolute inset-y-[10%] left-1/2 w-px bg-white/40" />
         <div className="absolute left-1/2 top-[55%] size-28 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/40" />
@@ -102,8 +102,8 @@ function Floodlights() {
 
 function Pitch() {
   return (
-    <div className="absolute inset-0 bg-[radial-gradient(90%_70%_at_50%_0%,#3a4350_0%,#0a0c10_75%)]">
-      <div className="absolute inset-x-[-30%] bottom-[-10%] h-[90%] origin-bottom [transform:perspective(700px)_rotateX(64deg)] bg-[repeating-linear-gradient(0deg,#27313d_0_46px,#1f2832_46px_92px)]">
+    <div className="absolute inset-0 bg-[radial-gradient(90%_70%_at_50%_0%,#4a4b50_0%,#1f2023_75%)]">
+      <div className="absolute inset-x-[-30%] bottom-[-10%] h-[90%] origin-bottom [transform:perspective(700px)_rotateX(64deg)] bg-[repeating-linear-gradient(0deg,#3b3c41_0_46px,#323338_46px_92px)]">
         <div className="absolute inset-[6%_14%] border-2 border-white/50" />
         <div className="absolute inset-x-[14%] top-1/2 h-0.5 bg-white/50" />
         <div className="absolute left-1/2 top-1/2 size-[18%] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white/50" />
@@ -119,7 +119,7 @@ function Pitch() {
 function Bowl() {
   const rings = Array.from({ length: 16 });
   return (
-    <div className="absolute inset-0 bg-[radial-gradient(70%_60%_at_50%_55%,#1d2530_0%,#0a0c10_75%)]">
+    <div className="absolute inset-0 bg-[radial-gradient(70%_60%_at_50%_55%,#2e2f33_0%,#1f2023_75%)]">
       <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full" aria-hidden>
         <defs>
           <radialGradient id="bowl-glow" cx="50%" cy="56%" r="40%">
@@ -151,7 +151,7 @@ function Bowl() {
 
 function Portrait({ initials = "" }: { initials?: string }) {
   return (
-    <div className="absolute inset-0 bg-[radial-gradient(80%_60%_at_75%_10%,#2b323d_0%,#0a0c10_65%)]">
+    <div className="absolute inset-0 bg-[radial-gradient(80%_60%_at_75%_10%,#3b3c40_0%,#1f2023_65%)]">
       <div className="absolute inset-0 grid place-items-center">
         <span className="display select-none text-[13vw] text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.28)] md:text-[6vw]">
           {initials}
