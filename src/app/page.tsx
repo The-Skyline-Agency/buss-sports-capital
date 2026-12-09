@@ -310,7 +310,7 @@ export default function Home() {
                 Connect With Us
               </Button>
               {/* phones: brand mark sits beside the CTA (the footer drops it there) */}
-              <Logo className="h-[26px] w-auto text-white md:hidden" />
+              <Logo mono className="h-[26px] w-auto text-white md:hidden" />
             </div>
           </div>
         </div>
