@@ -65,7 +65,7 @@ export function ClosingCta({
               </Button>
             ))}
             {/* phones: brand mark sits beside the CTA (the footer drops it there) */}
-            <Logo mono className="ml-auto h-[26px] w-auto text-white md:hidden" />
+            <Logo mono className="ml-auto h-[40px] w-auto text-white md:hidden" />
           </div>
         </div>
       </div>

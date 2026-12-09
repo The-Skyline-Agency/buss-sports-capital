@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { MARK_PATHS, PRIMARY_WORDS, SECONDARY_WORDS } from "@/components/Logo";
+import { MARK_PATHS, VIEWBOX, WORD_PATHS } from "@/components/Logo";
 
 export const alt = "Buss Sports Capital — Built on Legacy. Focused on the Future.";
 export const size = { width: 1200, height: 630 };
@@ -32,20 +32,16 @@ export default async function Image() {
           justifyContent: "space-between",
           padding: "72px 80px",
           // floodlight glow from the top right, fading into the site's ink
-          background: "radial-gradient(circle at 82% 8%, #3a4250 0%, #1a212c 22%, #0d1117 48%, #0a0c10 70%)",
+          background: "radial-gradient(circle at 82% 8%, #4a4b50 0%, #303135 22%, #232427 48%, #1f2023 70%)",
           color: "#fff",
           fontFamily: "Inter Tight",
         }}
       >
 
         {/* white logo */}
-        <svg width={380} height={72} viewBox="0 0 487.66 92.25" fill="#fff">
-          {MARK_PATHS.map((d, i) => (
-            <path key={`m${i}`} d={d} />
-          ))}
-          <rect x="326.24" width="1.2" height="92.25" />
-          {[...PRIMARY_WORDS, ...SECONDARY_WORDS].map((d, i) => (
-            <path key={`w${i}`} d={d} />
+        <svg width={260} height={83} viewBox={`0 0 ${VIEWBOX.width} ${VIEWBOX.height}`} fill="#fff">
+          {[...MARK_PATHS, ...WORD_PATHS].map((d, i) => (
+            <path key={`l${i}`} d={d} />
           ))}
         </svg>
 

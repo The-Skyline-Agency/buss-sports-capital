@@ -141,7 +141,7 @@ function Bowl() {
             strokeDasharray="1.5 5"
           />
         ))}
-        <ellipse cx="400" cy="292" rx="170" ry="60" fill="#121820" stroke="#fff" strokeOpacity="0.3" />
+        <ellipse cx="400" cy="292" rx="170" ry="60" fill="#2a2b2f" stroke="#fff" strokeOpacity="0.3" />
         <rect x="300" y="262" width="200" height="60" fill="none" stroke="#fff" strokeOpacity="0.25" />
         <ellipse cx="400" cy="292" rx="260" ry="140" fill="url(#bowl-glow)" />
       </svg>

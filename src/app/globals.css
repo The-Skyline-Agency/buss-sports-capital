@@ -5,9 +5,10 @@
   /* Site-wide corner radius for images, cards and panels (rounded-sm) */
   --radius-sm: 14px;
 
-  --color-ink: #0a0c10;
-  --color-navy: #0e1520;
-  --color-charcoal: #15181e;
+  /* v2: dark grey grounds instead of near-black */
+  --color-ink: #1f2023;
+  --color-navy: #26272b;
+  --color-charcoal: #2b2c30;
   --color-paper: #f3f2ef;
   --color-bone: #e7e5e0;
   --color-mute: #6b6d72;

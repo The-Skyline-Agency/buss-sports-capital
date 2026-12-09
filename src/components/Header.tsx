@@ -112,7 +112,7 @@ export default function Header() {
         <div className="container-x flex h-20 items-center justify-between gap-8">
           <TLink href="/" aria-label="Buss Sports Capital — Home" className="shrink-0" onClick={() => setOpen(false)}>
             {/* all-white logo on dark grounds, black & grey on light */}
-            <Logo mono={onDark} className="h-[26px] w-auto md:h-[30px]" />
+            <Logo mono={onDark} className="h-[40px] w-auto md:h-[48px]" />
           </TLink>
 
           <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">

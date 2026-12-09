@@ -38,7 +38,7 @@ export default function StadiumScene({ className = "" }: { className?: string })
     mount.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x0a0c10, 0.0042);
+    scene.fog = new THREE.FogExp2(0x1f2023, 0.0042);
 
     const camera = new THREE.PerspectiveCamera(isSmall ? 52 : 36, width / height, 0.1, 1200);
 
@@ -110,14 +110,14 @@ export default function StadiumScene({ className = "" }: { className?: string })
 
     // ── Pitch ──────────────────────────────────────────────
     const pitchGeo = new THREE.PlaneGeometry(112, 76);
-    const pitchMat = new THREE.MeshBasicMaterial({ color: 0x0d1117 });
+    const pitchMat = new THREE.MeshBasicMaterial({ color: 0x27282c });
     const pitch = new THREE.Mesh(pitchGeo, pitchMat);
     pitch.rotation.x = -Math.PI / 2;
     scene.add(pitch);
     disposables.push(pitchGeo, pitchMat);
 
     // 10-yard mowing stripes between the goal lines, lit from above
-    const stripeMat = new THREE.MeshBasicMaterial({ color: 0x161c25, transparent: true, opacity: 0.7 });
+    const stripeMat = new THREE.MeshBasicMaterial({ color: 0x303136, transparent: true, opacity: 0.7 });
     const stripeGeo = new THREE.PlaneGeometry(8, FIELD.width);
     for (let i = -2; i <= 2; i++) {
       const s = new THREE.Mesh(stripeGeo, stripeMat);
@@ -303,8 +303,8 @@ export default function StadiumScene({ className = "" }: { className?: string })
       // A positive y offset lifts the image up the same way.
       // Phones crop in tight, so the pitch is what reads as "stadium" — light it up there.
       const phone = width < 768;
-      pitchMat.color.setHex(phone ? 0x1c2533 : 0x0d1117);
-      stripeMat.color.setHex(phone ? 0x2f3a4b : 0x161c25);
+      pitchMat.color.setHex(phone ? 0x333539 : 0x27282c);
+      stripeMat.color.setHex(phone ? 0x45474d : 0x303136);
       stripeMat.opacity = phone ? 0.95 : 0.7;
       lineMat.opacity = phone ? 0.7 : 0.32;
       (pool.material as THREE.MeshBasicMaterial).opacity = phone ? 0.75 : 0.4;
