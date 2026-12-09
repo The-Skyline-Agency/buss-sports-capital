@@ -90,15 +90,11 @@ export default function Header() {
     }
   }, [open]);
 
-  const onDark = dark || open;
+  // v2: once scrolled the bar is always dark grey (white logo/links), over light sections too
+  const onDark = dark || open || scrolled;
   const fg = onDark ? "text-white" : "text-ink";
   // Phones get a near-solid bar: backdrop-blur on a fixed, translating element repaints and flickers on iOS
-  const bg =
-    scrolled && !open
-      ? dark
-        ? "bg-ink/95 lg:bg-ink/70 lg:backdrop-blur-xl"
-        : "bg-paper/95 lg:bg-paper/80 lg:backdrop-blur-xl"
-      : "bg-transparent";
+  const bg = scrolled && !open ? "bg-ink/95 lg:bg-ink/85 lg:backdrop-blur-xl" : "bg-transparent";
 
   return (
     <>
