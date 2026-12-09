@@ -1,0 +1,250 @@
+@import "tailwindcss";
+
+/* ───────────────────────── Tokens ───────────────────────── */
+@theme {
+  /* Site-wide corner radius for images, cards and panels (rounded-sm) */
+  --radius-sm: 14px;
+
+  --color-ink: #0a0c10;
+  --color-navy: #0e1520;
+  --color-charcoal: #15181e;
+  --color-paper: #f3f2ef;
+  --color-bone: #e7e5e0;
+  --color-mute: #6b6d72;
+  --color-mute-dark: #8e939b;
+  --color-brand-grey: #565656;
+  --color-metal: #b3a588;
+  --color-metal-light: #d9cfb8;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-curtain: cubic-bezier(0.77, 0, 0.18, 1);
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter-tight), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ───────────────────────── Base ───────────────────────── */
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-paper);
+}
+
+::selection {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+/* ───────────────────────── Utilities ───────────────────────── */
+@utility container-x {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 1680px;
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+}
+
+@utility display-xl {
+  font-size: clamp(3.1rem, 9.2vw, 10.5rem);
+}
+
+@utility display-lg {
+  font-size: clamp(2.4rem, 5.8vw, 6.25rem);
+}
+
+@utility display-md {
+  font-size: clamp(1.9rem, 3.6vw, 3.75rem);
+  line-height: 1.08;
+}
+
+@utility eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+@utility lede {
+  font-size: clamp(1.05rem, 1.25vw, 1.25rem);
+  line-height: 1.6;
+}
+
+@utility hairline {
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  opacity: 0.14;
+}
+
+/* Film grain — keeps flat colour fields feeling photographic */
+/* (the host element must be positioned) */
+@utility grain {
+  isolation: isolate;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.09;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* Split headings stay hidden until GSAP has measured lines (only when JS runs) */
+@media (scripting: enabled) {
+  [data-split="load"] {
+    visibility: hidden;
+  }
+}
+
+.split-mask {
+  /* room for descenders under the tight display leading */
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+}
+
+/* ───────────────────────── Page transitions (View Transitions API) ───────────────────────── */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+::view-transition-old(.page-out) {
+  animation: 520ms var(--ease-curtain) both bsc-page-out;
+}
+::view-transition-new(.page-in) {
+  animation: 950ms var(--ease-curtain) both bsc-page-in;
+}
+
+@keyframes bsc-page-out {
+  to {
+    opacity: 0.25;
+    transform: translateY(-6vh) scale(0.97);
+    filter: blur(6px) brightness(0.6);
+  }
+}
+@keyframes bsc-page-in {
+  from {
+    clip-path: inset(100% 0 0 0);
+    transform: translateY(8vh);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: translateY(0);
+  }
+}
+
+/* ── Pillar icons ──────────────────────────────────────────
+   Idle: faint. When their card becomes active the strokes draw on,
+   then each icon keeps a small motion of its own. */
+.pillar-glyph {
+  opacity: 0.45;
+  transition: opacity 0.6s ease;
+}
+.pillar-glyph * {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+[data-active="true"] .pillar-glyph {
+  opacity: 1;
+}
+[data-active="true"] .pillar-glyph path,
+[data-active="true"] .pillar-glyph circle {
+  animation: glyph-draw 1.1s var(--ease-expo) both;
+}
+[data-active="true"] .pillar-glyph :nth-child(2) { animation-delay: 0.12s; }
+[data-active="true"] .pillar-glyph :nth-child(3) { animation-delay: 0.24s; }
+[data-active="true"] .pillar-glyph :nth-child(4) { animation-delay: 0.36s; }
+
+@keyframes glyph-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* Legacy — tiers breathe outward, base first */
+[data-active="true"] .pillar-glyph--legacy path {
+  animation: glyph-draw 1.1s var(--ease-expo) both, glyph-tier 2.8s 1.2s ease-in-out infinite;
+}
+[data-active="true"] .pillar-glyph--legacy path:nth-child(2) { animation-delay: 0.12s, 1.35s; }
+[data-active="true"] .pillar-glyph--legacy path:nth-child(3) { animation-delay: 0.24s, 1.5s; }
+[data-active="true"] .pillar-glyph--legacy path:nth-child(4) { animation-delay: 0.36s, 1.65s; }
+@keyframes glyph-tier {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(1.18); }
+}
+
+/* Growth — the line keeps climbing */
+[data-active="true"] .pillar-glyph--growth g {
+  animation: glyph-rise 2.4s 1.2s ease-in-out infinite;
+}
+@keyframes glyph-rise {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(2px, -2px); }
+}
+
+/* Partnership — rings draw together and apart */
+[data-active="true"] .pillar-glyph--partnership circle:first-child {
+  animation: glyph-draw 1.1s var(--ease-expo) both, glyph-join-l 3s 1.2s ease-in-out infinite;
+}
+[data-active="true"] .pillar-glyph--partnership circle:last-child {
+  animation: glyph-draw 1.1s 0.12s var(--ease-expo) both, glyph-join-r 3s 1.2s ease-in-out infinite;
+}
+@keyframes glyph-join-l {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(2.5px); }
+}
+@keyframes glyph-join-r {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-2.5px); }
+}
+
+/* Vision — the pupil scans the horizon */
+[data-active="true"] .pillar-glyph--vision circle {
+  animation: glyph-draw 1.1s 0.12s var(--ease-expo) both, glyph-scan 3.6s 1.2s ease-in-out infinite;
+}
+@keyframes glyph-scan {
+  0%, 100% { transform: translateX(0); }
+  30% { transform: translateX(-4px); }
+  70% { transform: translateX(4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pillar-glyph,
+  .pillar-glyph * {
+    animation: none !important;
+  }
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
